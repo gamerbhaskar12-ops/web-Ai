@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sakura AI - Realtime Anime Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.154.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.154.0/examples/jsm/",
+          "@pixiv/three-vrm": "https://unpkg.com/@pixiv/three-vrm@2.0.6/lib/three-vrm.module.js"
+        }
+      }
+    </script>
+</head>
+<body>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+
+    <div class="app-container">
+        <main class="main-layout">
+            <section class="avatar-section">
+                <div class="top-bar">
+                    <div class="brand">
+                        <span class="brand-sparkle"><i class="fa-solid fa-sparkles"></i></span>
+                        <h1>Sakura AI</h1>
+                        <span class="version-badge">v2026</span>
+                    </div>
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="status-dot"></span>
+                        <span class="status-text" id="statusText">Connecting...</span>
+                    </div>
+                </div>
+
+                <div class="loading-overlay" id="loadingOverlay">
+                    <div class="spinner-container">
+                        <div class="anime-spinner"></div>
+                        <p>Loading Sakura VRM avatar...</p>
+                    </div>
+                </div>
+
+                <canvas id="avatarCanvas"></canvas>
+
+                <div class="avatar-controls">
+                    <button class="avatar-btn" id="resetCamBtn" title="Reset Camera">
+                        <i class="fa-solid fa-camera-rotate"></i>
+                    </button>
+                    <button class="avatar-btn" id="blinkToggle" title="Toggle Auto-Blinking">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+            </section>
+
+            <section class="control-panel">
+                <div class="panel-header">
+                    <div class="waifu-bio">
+                        <div class="avatar-thumbnail">SA</div>
+                        <div>
+                            <h2>Sakura</h2>
+                            <p class="subtitle">Your cute AI companion</p>
+                        </div>
+                    </div>
+                    <div class="emotion-tag" id="emotionTag">neutral</div>
+                </div>
+
+                <div class="chat-history" id="chatHistory">
+                    <div class="chat-bubble assistant-bubble">
+                        <div class="bubble-sender">Sakura</div>
+                        <div class="bubble-content">Hello! I am Sakura, your anime companion. Let's talk! Click the mic button or type a message below.</div>
+                    </div>
+                </div>
+
+                <div class="panel-footer">
+                    <div class="audio-feedback" id="audioFeedback">
+                        <div class="wave-container" id="visualizerWave">
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                        </div>
+                        <span id="audioHelperText">Click mic to speak</span>
+                    </div>
+
+                    <div class="input-row">
+                        <button class="mic-btn" id="micBtn" disabled title="Record voice message">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+
+                        <div class="text-input-container">
+                            <input type="text" id="textInput" placeholder="Type a message..." disabled>
+                            <button id="sendBtn" disabled title="Send message">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
